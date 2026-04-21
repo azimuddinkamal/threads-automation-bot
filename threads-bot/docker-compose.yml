@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: ./bot
+    container_name: threads-telegram-bot
+    env_file: .env
+    volumes:
+      - threads_data:/app/data
+    depends_on:
+      - engine
+    restart: unless-stopped
+    networks:
+      - threads-net
+
+  engine:
+    build: ./engine
+    container_name: threads-engine
+    env_file: .env
+    volumes:
+      - threads_data:/app/data
+      - ./data/samples:/app/data/samples:ro
+      - ./engine/style_prompt.txt:/app/style_prompt.txt
+    ports:
+      - "8585:8585"
+    restart: unless-stopped
+    networks:
+      - threads-net
+
+networks:
+  threads-net:
+    driver: bridge
+
+volumes:
+  threads_data:

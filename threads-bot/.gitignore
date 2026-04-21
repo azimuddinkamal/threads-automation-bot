@@ -1,0 +1,15 @@
+# Environment (contains secrets)
+.env
+
+# Runtime data (auto-generated)
+data/posts.db
+data/my_style_samples.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
